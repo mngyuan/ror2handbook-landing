@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
 import Layout from '../components/layout';
+import {useStrings} from '../components/strings';
 
 const SUPPORT_ADDRESS = 'support@mngyuan.com';
 
 const Support = () => {
+  const t = useStrings();
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
   const mailtoLink = `mailto:${SUPPORT_ADDRESS}?subject=${subject}&body=${body}`;
@@ -12,27 +14,27 @@ const Support = () => {
     <Layout>
       <div className="container">
         <label>
-          Subject
+          {t.subject}
           <input
             type="text"
             onChange={(e) => setSubject(e.target.value)}
             value={subject}
-            placeholder="Descriptive and concise statement of issue"
+            placeholder={t.subjectPlaceholder}
           />
         </label>
         <label>
-          Body
+          {t.body}
           <textarea
             onChange={(e) => setBody(e.target.value)}
             value={body}
-            placeholder="Whatever you like, but if you're describing an issue please mention which screen it occurs on, and how to reproduce"
+            placeholder={t.bodyPlaceholder}
             rows={4}
           />
         </label>
         <div className="row">
           <input
             type="submit"
-            value="Send"
+            value={t.send}
             onClick={() => {
               const newWnd = window.open(mailtoLink);
               newWnd.opener = null;
@@ -68,7 +70,7 @@ const Support = () => {
 
           input[type='text'],
           textarea {
-            font-family: 'Space Grotesk';
+            font-family: 'Space Grotesk', sans-serif;
             border: none;
             border-radius: 5px;
             padding: 8px;
