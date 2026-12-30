@@ -3,7 +3,7 @@ import Layout from '../components/layout';
 
 const PrivacyPolicy = () => (
   <Layout>
-    <div className="container">
+    <div className="container" lang="en">
       <h1>Privacy Policy</h1>
       <p>
         This policy applies to all information collected by the RoR2 Handbook
